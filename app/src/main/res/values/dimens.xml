@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 8dp-grid spacing scale - use these instead of ad hoc padding/margin literals. -->
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">16dp</dimen>
+    <dimen name="space_lg">24dp</dimen>
+    <dimen name="space_xl">32dp</dimen>
+
+    <!-- Card shape, shared by every CardView in the app. -->
+    <dimen name="radius_card">16dp</dimen>
+    <dimen name="elevation_card">3dp</dimen>
+
+    <!-- Empty-state icon size. -->
+    <dimen name="icon_size_empty_state">64dp</dimen>
+</resources>

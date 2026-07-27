@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorControlNormal">
+    <!-- Flag - pole + pennant. -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M5,3h2v18h-2zM7,4l10,3l-10,3z" />
+</vector>

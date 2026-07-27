@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_lg">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/stats"
+            android:textAppearance="@style/TextAppearance.FitnessTracker.Headline"
+            android:textColor="@color/primary" />
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            app:cardCornerRadius="@dimen/radius_card"
+            app:cardElevation="@dimen/elevation_card"
+            app:cardBackgroundColor="@color/surface">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="@dimen/space_md">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+                    <TextView android:id="@+id/totalWorkoutsText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.FitnessTracker.Stat" android:textColor="@color/primary" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Workouts" android:textColor="@color/text_secondary" android:textAppearance="@style/TextAppearance.FitnessTracker.Label" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+                    <TextView android:id="@+id/totalCaloriesText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.FitnessTracker.Stat" android:textColor="@color/accent_text" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Total kcal" android:textColor="@color/text_secondary" android:textAppearance="@style/TextAppearance.FitnessTracker.Label" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+                    <TextView android:id="@+id/totalDistanceText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.FitnessTracker.Stat" android:textColor="@color/running_color" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Total km" android:textColor="@color/text_secondary" android:textAppearance="@style/TextAppearance.FitnessTracker.Label" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <com.github.mikephil.charting.charts.BarChart
+            android:id="@+id/weeklyBarChart"
+            android:layout_width="match_parent"
+            android:layout_height="260dp"
+            android:layout_marginTop="@dimen/space_lg"
+            android:contentDescription="Calories burned by day this week" />
+
+        <com.github.mikephil.charting.charts.PieChart
+            android:id="@+id/typeBreakdownPieChart"
+            android:layout_width="match_parent"
+            android:layout_height="260dp"
+            android:layout_marginTop="@dimen/space_lg"
+            android:contentDescription="Activity type breakdown" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:text="Weekly calories"
+            android:textAppearance="@style/TextAppearance.FitnessTracker.Title"
+            android:textColor="@color/primary" />
+
+        <com.github.mikephil.charting.charts.LineChart
+            android:id="@+id/weeklyCaloriesTrendChart"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:layout_marginTop="@dimen/space_sm"
+            android:contentDescription="Weekly calories trend" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:text="Pace trend"
+            android:textAppearance="@style/TextAppearance.FitnessTracker.Title"
+            android:textColor="@color/primary" />
+
+        <com.github.mikephil.charting.charts.LineChart
+            android:id="@+id/paceTrendChart"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:layout_marginTop="@dimen/space_sm"
+            android:contentDescription="Pace trend" />
+
+        <LinearLayout
+            android:id="@+id/noPaceDataText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="@dimen/icon_size_empty_state"
+                android:layout_height="@dimen/icon_size_empty_state"
+                android:src="@drawable/ic_empty_chart"
+                android:tint="@color/text_secondary"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:gravity="center"
+                android:text="Log a run or ride to see your pace trend"
+                android:textColor="@color/text_secondary"
+                android:textAppearance="@style/TextAppearance.FitnessTracker.Body" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:text="Weight trend"
+            android:textAppearance="@style/TextAppearance.FitnessTracker.Title"
+            android:textColor="@color/primary" />
+
+        <com.github.mikephil.charting.charts.LineChart
+            android:id="@+id/weightTrendChart"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:layout_marginTop="@dimen/space_sm"
+            android:contentDescription="Weight trend" />
+
+        <LinearLayout
+            android:id="@+id/noWeightDataText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="@dimen/icon_size_empty_state"
+                android:layout_height="@dimen/icon_size_empty_state"
+                android:src="@drawable/ic_empty_chart"
+                android:tint="@color/text_secondary"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:gravity="center"
+                android:text="Update your weight in Profile to start tracking your trend"
+                android:textColor="@color/text_secondary"
+                android:textAppearance="@style/TextAppearance.FitnessTracker.Body" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:text="Personal bests"
+            android:textAppearance="@style/TextAppearance.FitnessTracker.Title"
+            android:textColor="@color/primary" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/personalBestsRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            android:layoutAnimation="@anim/layout_animation_fall_down" />
+
+        <LinearLayout
+            android:id="@+id/noPersonalBestsText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="@dimen/icon_size_empty_state"
+                android:layout_height="@dimen/icon_size_empty_state"
+                android:src="@drawable/ic_empty_chart"
+                android:tint="@color/text_secondary"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:gravity="center"
+                android:text="Log a lift to start tracking personal bests"
+                android:textColor="@color/text_secondary"
+                android:textAppearance="@style/TextAppearance.FitnessTracker.Body" />
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

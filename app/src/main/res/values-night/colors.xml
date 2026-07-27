@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#121212</color>
+    <color name="surface">#1E1E1E</color>
+    <color name="text_primary">#ECECEC</color>
+    <color name="text_secondary">#AAAAAA</color>
+    <!-- Lighter green than the light-theme primary - a dark saturated green used as text/toolbar
+         tint has poor contrast against a near-black background (Material dark-theme guidance). -->
+    <color name="primary">#81C784</color>
+    <color name="accent_text">#FFAB91</color>
+    <color name="error">#EF9A9A</color>
+</resources>

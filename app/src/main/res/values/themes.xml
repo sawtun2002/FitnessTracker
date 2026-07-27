@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.FitnessTracker" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <!-- Always white, not @color/surface - the toolbar stays colored (not dark) in both
+             themes, so its text/icons need to stay light regardless of night mode. -->
+        <item name="colorOnPrimary">@color/toolbar_text</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/primary_dark</item>
+        <item name="materialButtonStyle">@style/Widget.FitnessTracker.Button</item>
+    </style>
+
+    <!-- Cold-launch splash: brand-dark background + the dumbbell mark, held briefly then
+         handed off to Theme.FitnessTracker. The actual motion (icon zoom+fade into the
+         first screen) is driven from code via SplashScreen.setOnExitAnimationListener,
+         since that runs identically on every supported API level (24+), not just 31+. -->
+    <style name="Theme.FitnessTracker.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/primary_dark</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.FitnessTracker</item>
+    </style>
+
+    <!-- Type scale - one consistent role per conceptual purpose, instead of each screen
+         picking its own ad hoc textSize. System font weight variants (no custom font file
+         needed) provide the hierarchy. -->
+    <style name="TextAppearance.FitnessTracker.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">24sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="TextAppearance.FitnessTracker.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="TextAppearance.FitnessTracker.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="TextAppearance.FitnessTracker.Label" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <!-- Big numbers - Dashboard/Stats totals - the numbers users open the app to see. -->
+    <style name="TextAppearance.FitnessTracker.Stat" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textSize">28sp</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+    </style>
+
+    <!-- Pill-shaped buttons - cornerSize is a percentage so it always renders as a full
+         pill regardless of the button's actual height. -->
+    <style name="ShapeAppearance.FitnessTracker.Button" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="Widget.FitnessTracker.Button" parent="Widget.Material3.Button">
+        <item name="shapeAppearance">@style/ShapeAppearance.FitnessTracker.Button</item>
+    </style>
+
+    <style name="Widget.FitnessTracker.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="shapeAppearance">@style/ShapeAppearance.FitnessTracker.Button</item>
+    </style>
+</resources>

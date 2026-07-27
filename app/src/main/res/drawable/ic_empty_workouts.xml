@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorControlNormal">
+    <!-- Empty inbox tray - outline style, intentionally lighter-weight than the filled nav
+         icons since it's illustrating an absence of data. -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M4,9 L4,19 L20,19 L20,9 M4,9 L9,9 L10.5,12 L13.5,12 L15,9 L20,9" />
+</vector>

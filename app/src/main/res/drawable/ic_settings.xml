@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorControlNormal">
+    <!-- Sliders - three tracks, each with a knob at a different position. -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M3,7h18v1.5h-18zM3,13h18v1.5h-18zM3,19h18v1.5h-18zM8,4h2v7h-2zM14,10h2v7h-2zM5,16h2v7h-2z" />
+</vector>

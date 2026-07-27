@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#2E7D32</color>
+    <color name="primary_dark">#1B5E20</color>
+    <color name="accent">#FF6F00</color>
+    <!-- accent (#FF6F00) is ~2.8:1 against white/background - fine for the FAB's
+         white-icon-on-fill use, but fails WCAG AA (4.5:1) as a text color. Use
+         this darker variant wherever accent color is used for text. -->
+    <color name="accent_text">#BF360C</color>
+    <color name="background">#F5F7F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#212121</color>
+    <!-- #757575 was ~4.3:1 against background/surface, just under WCAG AA's 4.5:1. -->
+    <color name="text_secondary">#666666</color>
+    <color name="running_color">#1E88E5</color>
+    <color name="cycling_color">#8E24AA</color>
+    <color name="weightlifting_color">#E53935</color>
+    <color name="swimming_color">#00ACC1</color>
+    <color name="yoga_color">#FB8C00</color>
+    <color name="walking_color">#43A047</color>
+    <color name="success">#43A047</color>
+    <color name="error">#D32F2F</color>
+    <color name="chart_yellow">#FDD835</color>
+    <!-- Always white in both themes - the toolbar stays colored (not dark) regardless of
+         night mode, so text/icons on it need to stay light, unlike @color/surface. -->
+    <color name="toolbar_text">#FFFFFF</color>
+</resources>
